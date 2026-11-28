@@ -21,6 +21,10 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+    groups:
+      commitlint:
+        patterns:
+          - '@commitlint*'
   - package-ecosystem: pip
     directory: '/'
     schedule:
