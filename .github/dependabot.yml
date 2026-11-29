@@ -24,7 +24,7 @@ updates:
     groups:
       commitlint:
         patterns:
-          - '@commitlint*'
+          - '@commitlint/*'
   - package-ecosystem: pip
     directory: '/'
     schedule:
