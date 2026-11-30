@@ -70,33 +70,11 @@
                         <p:with-option name="xspec-home" select="$xspec-home"/>
                     </x:run-xproc>
                     <p:store href="{$cases-dir}/results/{$test-filename}.html" use-when="$debugmode"/>
-
                     <p:xslt name="check-html-report">
-                        <p:with-input port="stylesheet">
-                            <p:inline>
-                                <xsl:stylesheet version="3.0"
-                                    xmlns:xs="http://www.w3.org/2001/XMLSchema"
-                                    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-                                    xmlns:h="http://www.w3.org/1999/xhtml"
-                                    exclude-result-prefixes="#all">
-                                    <xsl:mode on-no-match="shallow-skip"/>
-                                    <xsl:template match="/" as="element(message)?">
-                                        <!-- $failure-text should be 'failed:&#160;' followed by the number of failures -->
-                                        <xsl:variable name="failure-text" as="xs:string"
-                                            select="exactly-one(descendant::h:th[contains-token(@class, 'emphasis')])/string()"/>
-                                        <xsl:variable name="xspec-file" as="xs:string"
-                                            select="exactly-one(//h:body/h:p/text()[.='XSpec: ']/following-sibling::h:a)/string()"/>
-                                        <xsl:if
-                                            test="replace($failure-text, '^failed:&#160;','') ne '0'">
-                                            <message>
-                                                <xsl:value-of
-                                                  select="concat($xspec-file, ' ', $failure-text)"/>
-                                            </message>
-                                        </xsl:if>
-                                    </xsl:template>
-                                </xsl:stylesheet>
-                            </p:inline>
-                        </p:with-input>
+                        <!-- FYI: In local win64 experiments with
+                           cx:cache-stylesheet="true" xmlns:cx="http://xmlcalabash.com/ns/extensions"
+                           it didn't save time. -->
+                        <p:with-input port="stylesheet" href="../check-html-report.xsl"/>
                     </p:xslt>
                     <p:catch>
                         <p:identity message="{'Error when running ' || $test-filename}"/>
