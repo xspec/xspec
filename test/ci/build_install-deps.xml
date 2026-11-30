@@ -146,6 +146,8 @@
 			property="xmlcalabash3-basex.zip" suffix=".zip" />
 		<download dest="${xmlcalabash3-basex.zip}"
 			src="https://codeberg.org/xmlcalabash/xmlcalabash3/releases/download/${env.XMLCALABASH3_VERSION}/basex-${env.XMLCALABASH3_VERSION}.zip" />
+		<!-- To help understand sporadic problems unzipping this file, report its length. -->
+		<length file="${xmlcalabash3-basex.zip}"/>
 		
 		<!--
 			Extract .jar files from ZIP file and place them directly in xmlcalabash-{VERSION}/extra/.
