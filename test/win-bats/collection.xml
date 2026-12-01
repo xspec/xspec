@@ -1205,7 +1205,7 @@
 
 	<!--
 		BASEX_CUSTOM_OPTIONS (XQuery with BaseX)
-		Ant with basex.custom.options and basex.global.options is tested by run-xspec-tests-ant.cmd
+		Ant with basex.custom.options and basex.jvm is tested by run-xspec-tests-ant.cmd
 	-->
    <case name="CLI with BASEX_CUSTOM_OPTIONS (XQuery with BaseX)" ifdef="XQUERY_PROCESSOR_IS_BASEX">
     set "BASEX_CUSTOM_OPTIONS=-bQ{x-urn:test:xspec-global-override}external-value_vs_global-variable=override -bQ{x-urn:test:xspec-global-override}empty-external-value_vs_global-variable= -bQ{x-urn:test:xspec-global-override}non-external-value_vs_global-variable=override"

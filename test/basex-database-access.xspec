@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xspec-test xquery-requires-basex?>
-<?xspec-test basex-global-options=-Dorg.basex.DBPATH="${xspec-intermediate-dir}"?>
+<?xspec-test basex-jvm=-Dorg.basex.DBPATH="${xspec-intermediate-dir}"?>
 <?xspec-test basex-custom-options=-c"CREATE DB new-db ${xspec.project.dir}/test/document.xml"?>
 <?xspec-test basex-custom-options=-q"(file:copy('${xspec.project.dir}/test/basex-db-testing/data/one-file','${xspec-intermediate-dir}'), 'Copied database to ${xspec-intermediate-dir}')"?>
 <x:description query="x-urn:test:do-nothing" query-at="do-nothing.xqm"

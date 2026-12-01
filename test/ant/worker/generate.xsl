@@ -313,14 +313,14 @@
 								select="$basex-custom-options" />
 						</xsl:if>
 
-						<xsl:variable as="xs:string*" name="basex-global-options">
+						<xsl:variable as="xs:string*" name="basex-jvm">
 							<xsl:sequence select="
-								$pis[starts-with(., 'basex-global-options=')]
-								/substring-after(., 'basex-global-options=')" />
+								$pis[starts-with(., 'basex-jvm=')]
+								/substring-after(., 'basex-jvm=')" />
 						</xsl:variable>
-						<xsl:if test="exists($basex-global-options)">
-							<xsl:attribute name="basex-global-options"
-								select="$basex-global-options" />
+						<xsl:if test="exists($basex-jvm)">
+							<xsl:attribute name="basex-jvm"
+								select="$basex-jvm" />
 						</xsl:if>
 
 						<xsl:for-each select="

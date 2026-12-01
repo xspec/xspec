@@ -1429,7 +1429,7 @@ load bats-helper
 
 #
 # BASEX_CUSTOM_OPTIONS (XQuery with BaseX)
-# Ant with basex.custom.options and basex.global.options is tested by run-xspec-tests-ant.cmd
+# Ant with basex.custom.options and basex.jvm is tested by run-xspec-tests-ant.cmd
 #
 
 @test "CLI with BASEX_CUSTOM_OPTIONS (XQuery with BaseX)" {

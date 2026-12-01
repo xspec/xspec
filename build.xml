@@ -42,9 +42,8 @@
     For example, -w -O XINCLUDE=true
     No default value. This property is occasionally provided by the user. -->
 
-  <!-- "basex.global.options" property: Documented in Wiki. DO NOT RENAME.
-    Optional command-line arguments for global options, set before launching
-    BaseX for running XQuery tests. Global options cannot be set after launch.
+  <!-- "basex.jvm" property: Documented in Wiki. DO NOT RENAME.
+    Optional JVM arguments, set before launching BaseX for running XQuery tests.
     For example, -Dorg.basex.DBPATH="..."
     No default value. This property is occasionally provided by the user. -->
 
@@ -657,7 +656,7 @@
     </retry>
 
     <java classname="org.basex.BaseX" fork="true" failonerror="true">
-      <jvmarg line="${basex.global.options}" if:set="basex.global.options" />
+      <jvmarg line="${basex.jvm}" if:set="basex.jvm" />
       <classpath>
         <pathelement path="${xspec.basex.classpath}" if:set="xspec.basex.classpath"/>
         <pathelement path="${java.class.path}" />
