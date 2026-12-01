@@ -1474,7 +1474,7 @@ load bats-helper
     # Create .basex configuration file
     config_dir="${work_dir}/basex-home-${RANDOM}"
     mkdir "${config_dir}"
-    echo DBPATH = ${PWD}/basex-db-testing/data > "${config_dir}/.basex"
+    echo DBPATH = "${PWD}/basex-db-testing/data" > "${config_dir}/.basex"
 
     # Point org.basex.path to configuration file location
     export BASEX_JVM="-Dorg.basex.path=${config_dir}"
@@ -1493,7 +1493,7 @@ load bats-helper
     # Create .basex configuration file
     config_dir="${work_dir}/basex-home-${RANDOM}"
     mkdir "${config_dir}"
-    echo DBPATH = ${PWD}/basex-db-testing/data > "${config_dir}/.basex"
+    echo DBPATH = "${PWD}/basex-db-testing/data" > "${config_dir}/.basex"
     config_dir_quoted="\"${config_dir}\""
 
     myrun ant \
