@@ -1463,6 +1463,53 @@ load bats-helper
 }
 
 #
+# BaseX configuration file (XQuery with BaseX)
+#
+
+@test "CLI with .basex configuration file (XQuery with BaseX)" {
+    if [ -z "${XQUERY_PROCESSOR_IS_BASEX}" ]; then
+        skip "XQUERY_PROCESSOR_IS_BASEX is not defined"
+    fi
+
+    # Create .basex configuration file
+    config_dir="${work_dir}/basex-home-${RANDOM}"
+    mkdir "${config_dir}"
+    echo DBPATH = ${PWD}/basex-db-testing/data > "${config_dir}/.basex"
+
+    # Point org.basex.path to configuration file location
+    export BASEX_JVM="-Dorg.basex.path=${config_dir}"
+
+    myrun ../bin/xspec.sh -q -processor basex basex-config-testing/basex-config-file.xspec
+
+    [ "$status" -eq 0 ]
+    [ "${lines[${#lines[@]} - 3]}" = "passed: 1 / pending: 0 / failed: 0 / total: 1" ]
+}
+
+@test "Ant with .basex configuration file (XQuery with BaseX)" {
+    if [ -z "${XQUERY_PROCESSOR_IS_BASEX}" ]; then
+        skip "XQUERY_PROCESSOR_IS_BASEX is not defined"
+    fi
+
+    # Create .basex configuration file
+    config_dir="${work_dir}/basex-home-${RANDOM}"
+    mkdir "${config_dir}"
+    echo DBPATH = ${PWD}/basex-db-testing/data > "${config_dir}/.basex"
+    config_dir_quoted="\"${config_dir}\""
+
+    myrun ant \
+        -buildfile ../build.xml \
+        -lib "${SAXON_ANT_LIB}" \
+        -Dtest.type=q \
+        -Dxspec.xquery.processor="${XQUERY_PROCESSOR}" \
+        -Dxspec.basex.classpath="${BASEX_JAR}" \
+        -Dbasex.jvm="-Dorg.basex.path=${config_dir_quoted}" \
+        -Dxspec.xml="${PWD}/basex-config-testing/basex-config-file.xspec"
+
+    [ "$status" -eq 0 ]
+    [ "${lines[${#lines[@]} - 16]}" = "     [xslt] passed: 1 / pending: 0 / failed: 0 / total: 1" ]
+}
+
+#
 # Test with XQuery processor not set (XQuery with Saxon)
 # "Ant with no xspec.xquery.processor (XQuery with Saxon)" is tested by run-xspec-tests-ant.cmd
 #
