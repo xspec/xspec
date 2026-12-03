@@ -303,6 +303,25 @@
 								select="$saxon-custom-options" />
 						</xsl:if>
 
+						<!-- Expect zero or more instances of these PI types -->
+						<xsl:for-each select="
+								'basex-custom-options',
+								'basex-jvm'">
+							<xsl:variable as="xs:string" name="left-hand-side" select="." />
+							<xsl:variable as="xs:string" name="starts-with"
+								select="$left-hand-side || '='" />
+							<xsl:variable as="xs:string*" name="values">
+								<xsl:sequence select="
+									$pis[starts-with(., $starts-with)]
+									/substring-after(., $starts-with)" />
+							</xsl:variable>
+							<xsl:if test="exists($values)">
+								<xsl:attribute name="{$left-hand-side}"
+									select="$values" />
+							</xsl:if>
+						</xsl:for-each>
+
+						<!-- Expect zero or one instance of these PI types -->
 						<xsl:for-each select="
 								'additional-classpath',
 								'compiler-saxon-config',
