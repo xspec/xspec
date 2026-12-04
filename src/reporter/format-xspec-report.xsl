@@ -556,14 +556,11 @@
       <xsl:context-item as="element()" use="required" />
 
       <xsl:if test="x:timestamp">
-         <xsl:variable name="elapsed" as="xs:dayTimeDuration" select="
-               xs:dateTimeStamp(x:timestamp[@event eq 'end']/@at)
-               - xs:dateTimeStamp(x:timestamp[@event eq 'start']/@at)" />
          <span class="elapsed">
             <xsl:if test="self::x:scenario">(</xsl:if>
             <xsl:text>Elapsed: </xsl:text>
             <span class="elapsed-num">
-               <xsl:value-of select="($elapsed div xs:dayTimeDuration('PT1S')) * 1000" />
+               <xsl:apply-templates select="." mode="x:elapsed-time-text" />
             </span>
             <xsl:text> ms</xsl:text>
             <xsl:if test="self::x:scenario">
@@ -572,6 +569,49 @@
          </span>
       </xsl:if>
    </xsl:template>
+
+   <!--
+      mode="x:elapsed-time-text"
+      Constructs text after "Elapsed:". Computation depends on data type of timestamps
+      xs:dateTimeStamp for Saxon, xs:integer for BaseX.
+   -->
+   <xsl:mode name="x:elapsed-time-text" on-multiple-match="fail" on-no-match="fail"/>
+   <!-- Use a global variable because the type is the same across the document. -->
+   <xsl:variable name="timestamp-type" as="xs:string?" select="
+         if (/x:report/x:timestamp[1]/@at castable as xs:dateTimeStamp)
+         then
+            'dateTimeStamp'
+         else
+            if (/x:report/x:timestamp[1]/@at castable as xs:integer)
+            then
+               'integer'
+            else
+               ()"/>
+   <xsl:template
+      match="(x:report | x:scenario)[$timestamp-type eq 'dateTimeStamp']"
+      mode="x:elapsed-time-text" as="text()">
+      <!-- Saxon, https://www.saxonica.com/documentation/index.html#!functions/saxon/timestamp -->
+      <xsl:variable name="elapsed" as="xs:dayTimeDuration" select="
+         xs:dateTimeStamp(x:timestamp[@event eq 'end']/@at)
+         - xs:dateTimeStamp(x:timestamp[@event eq 'start']/@at)" />
+      <xsl:variable name="elapsed-ms-text" as="xs:decimal"
+         select="($elapsed div xs:dayTimeDuration('PT1S')) * 1000"/>
+      <xsl:value-of select="$elapsed-ms-text"/>      
+   </xsl:template>
+   <xsl:template
+      match="(x:report | x:scenario)[$timestamp-type eq 'integer']"
+      mode="x:elapsed-time-text" as="text()">
+      <!-- BaseX, https://docs.basex.org/main/Profiling_Functions#prof:current-ns -->
+      <xsl:variable name="elapsed-ns" as="xs:integer" select="
+         xs:integer(x:timestamp[@event eq 'end']/@at)
+         - xs:integer(x:timestamp[@event eq 'start']/@at)" />
+      <xsl:variable name="elapsed-ms-text" as="xs:double"
+         select="$elapsed-ns div 1e6"/>
+      <xsl:value-of select="$elapsed-ms-text"/>
+   </xsl:template>
+   <xsl:template
+      match="(x:report | x:scenario)[empty($timestamp-type)]"
+      mode="x:elapsed-time-text" as="empty-sequence()"/>
 
    <xsl:function name="x:test-stats" as="element(stat)+">
       <xsl:param name="tests" as="element(x:test)*" />

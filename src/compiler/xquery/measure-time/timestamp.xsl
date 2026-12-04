@@ -5,6 +5,15 @@
                 exclude-result-prefixes="#all"
                 version="3.0">
 
+   <xsl:variable name="time-stamper-name" as="xs:string" select="
+         x:known-UQName(
+         if ($processor eq 'basex')
+         then
+            'prof:current-ns'
+         else
+            'saxon:timestamp'
+         )"/>
+
    <!--
       Generates <x:timestamp> creator.
    -->
@@ -20,7 +29,7 @@
 
       <!-- @at must be evaluated at run time -->
       <xsl:text>attribute { QName('', 'at') } { </xsl:text>
-      <xsl:value-of select="x:known-UQName('saxon:timestamp')" />
+      <xsl:value-of select="$time-stamper-name" />
       <xsl:text>() },&#x0A;</xsl:text>
 
       <!-- @event -->
