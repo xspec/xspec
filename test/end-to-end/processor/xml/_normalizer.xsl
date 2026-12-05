@@ -120,6 +120,20 @@
 			select="/x:report/@date[. castable as xs:dateTimeStamp] => exactly-one()" />
 	</xsl:template>
 
+	<xsl:template as="attribute(at)" match="x:timestamp/@at[. castable as xs:integer]"
+		mode="normalizer:normalize">
+		<!--
+			Output attribute value is the result of the following BaseX computation:
+			'2000-01-01T00:00:00Z' => xs:dateTime() => convert:dateTime-to-integer()
+
+			/x:report/@date is xs:dateTimeStamp, used for "Tested:" in HTML report,
+			so don't copy that value to @at (as preceding template does) because BaseX
+			uses xs:integer for @at.
+		-->
+		<xsl:attribute name="{local-name()}" namespace="{namespace-uri()}"
+			select="xs:integer('946684800000')" />
+	</xsl:template>
+
 	<!--
 		Normalizes date/time stamp in tests that don't run with Saxon, because
 		the Saxon -now option does not take effect.

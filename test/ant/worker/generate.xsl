@@ -199,6 +199,7 @@
 					<xsl:when test="
 							($test-type eq 'q')
 							and $require-timestamp
+							and (environment-variable('XQUERY_PROCESSOR') eq 'saxon')
 							and not($XQUERY-SUPPORTS-TIMESTAMP)">
 						<xsl:text>Requires XQuery processor to support timestamp</xsl:text>
 					</xsl:when>
