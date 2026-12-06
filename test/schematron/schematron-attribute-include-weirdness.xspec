@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<x:description
+	xmlns:x="http://www.jenitennison.com/xslt/xspec"
+	schematron="schematron-attribute-include-weirdness.sch"
+>
+
+	<x:scenario label="check accepted features">
+		<x:context href="./data/standards.xml" select="/*"/>
+
+		<x:expect-rule id="rule-feature-in-list"/>
+			
+		<x:expect-not-assert
+			label="We support XML!"
+			id="assert-feature-in-list"
+			location="/list/item[1]"
+		/>
+
+		<x:expect-not-assert
+			label="We support XSLT!"
+			id="assert-feature-in-list"
+			location="/list/item[2]"
+		/>
+
+		<x:expect-not-assert
+			label="We support XQuery!"
+			id="assert-feature-in-list"
+			location="/list/item[3]"
+		/>
+
+		<x:expect-not-assert
+			label="We support Schematron!"
+			id="assert-feature-in-list"
+			location="/list/item[4]"
+		/>
+
+	</x:scenario>
+
+	<!-- we get a x-namespaced element for free... hrm... -->
+	<x:include href="schematron-attribute-include-weirdness.include.xspec"/>
+
+	<x:import href="schematron-attribute-include-weirdness.include.xspec"/>
+
+</x:description>

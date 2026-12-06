@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<x:description 
+	xmlns:x="http://www.jenitennison.com/xslt/xspec"
+	schematron="schematron-attribute-include-weirdness-additional.sch"
+>
+
+
+<!--
+<x:description
+	xmlns:x="http://www.jenitennison.com/xslt/xspec"
+	schematron="lies!"
+>
+-->
+
+<!--
+<x:description
+	xmlns:x="http://www.jenitennison.com/xslt/xspec"
+>
+-->
+
+	<x:scenario label="check newer features">
+		<x:context>
+			<list>
+				<item>XProc</item>
+			</list>
+		</x:context>
+
+		<x:expect-not-assert
+			label="We support XProc now!"
+			id="assert-feature-in-list"
+			location="/list/item[1]"
+		/>
+
+		<x:expect-rule id="rule-feature-in-list2"/>
+
+		<x:expect-not-assert
+			label="We support XProc now!"
+			id="assert-feature-in-list2"
+			location="/list/item[1]"
+		/>
+
+		<x:expect-assert
+			label="Oh but we do support XProc now!"
+			id="assert-feature-in-list2"
+			location="/list/item[1]"
+		/>
+
+	</x:scenario>
+
+</x:description>
