@@ -35,6 +35,23 @@ $decimal as xs:decimal
 };
 
 (:
+	Returns numeric literal of xs:double, using the v3.1 adaptive serialization.
+        For more information, see
+		https://www.w3.org/TR/xpath-31/#id-literals
+		https://www.w3.org/TR/xslt-xquery-serialization-31/#adaptive-output
+
+		Example:
+			in:  1
+			out: '1.0e0'
+:)
+declare function x:double-string(
+$double as xs:double
+) as xs:string
+{
+    format-number($double, '0.0##########################e0')
+};
+
+(:
 	Returns XPath expression of fn:QName() which represents the given xs:QName
 :)
 declare function x:QName-expression(
