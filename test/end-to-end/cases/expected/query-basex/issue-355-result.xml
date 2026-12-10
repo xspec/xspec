@@ -29,12 +29,12 @@
          <x:call xmlns:x="http://www.jenitennison.com/xslt/xspec"
                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
                  function="Q{x-urn:test:mirror}param-mirror">
-            <x:param as="function(*)" select="function($x){$x+1}"/>
+            <x:param as="function(*)" select="function($x){exists($x)}"/>
          </x:call>
       </input-wrap>
       <result select="/*">
          <content-wrap xmlns="">
-            <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">fn($x) as xs:anyAtomicType? { ($x + 1) }</pseudo-function>
+            <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">fn($x) as xs:boolean { exists($x) }</pseudo-function>
          </content-wrap>
       </result>
       <test id="scenario2-expect1" successful="false">
