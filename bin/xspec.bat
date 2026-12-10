@@ -606,7 +606,7 @@ if defined XSLT (
     rem # for Schematron via XQS
     rem
     if defined BASEX_JAR (
-      call :basex %BASEX_CATALOG% -Q"%COMPILED%" > "%RESULT%" ^
+      call :basex %BASEX_CATALOG% %BASEX_CUSTOM_OPTIONS% -Q"%COMPILED%" > "%RESULT%" ^
       || ( call :die "Error running the test suite" & goto :win_main_error_exit )
     ) else (
       call :die "Executing test for Schematron with XQS requires BASEX_JAR to be defined" & goto :win_main_error_exit
