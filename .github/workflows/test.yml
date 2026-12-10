@@ -20,10 +20,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         java: [17, 21]
-        env: [saxon-13, saxon-12, oxygen, basex]
+        env: [saxon-13, saxon-12, oxygen, basex-12, basex]
         exclude:
           - java: 17
             env: oxygen
+          - java: 17
+            env: basex-12
           - java: 17
             env: basex
 
