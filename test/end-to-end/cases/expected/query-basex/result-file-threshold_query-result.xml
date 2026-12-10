@@ -62,7 +62,7 @@
          <label>when the expected result is a map</label>
          <expect select="/*">
             <content-wrap xmlns="">
-               <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">{}</pseudo-function>
+               <pseudo-map xmlns="http://www.jenitennison.com/xslt/xspec">{}</pseudo-map>
             </content-wrap>
          </expect>
       </test>

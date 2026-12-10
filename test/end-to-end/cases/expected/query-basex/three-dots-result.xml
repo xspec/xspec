@@ -957,7 +957,7 @@
          </input-wrap>
          <result select="/*/namespace::*">
             <content-wrap xmlns="">
-               <pseudo-namespace-node xmlns="http://www.jenitennison.com/xslt/xspec" xmlns:_1="namespace-uri"/>
+               <_1:pseudo-namespace-node xmlns="namespace-uri" xmlns:_1="http://www.jenitennison.com/xslt/xspec"/>
             </content-wrap>
          </result>
          <test id="scenario9-scenario2-expect1" successful="true">
@@ -966,7 +966,7 @@
 					should be Success</label>
             <expect select="/*/namespace::*">
                <content-wrap xmlns="">
-                  <pseudo-namespace-node xmlns="http://www.jenitennison.com/xslt/xspec" xmlns:_1="..."/>
+                  <_1:pseudo-namespace-node xmlns="..." xmlns:_1="http://www.jenitennison.com/xslt/xspec"/>
                </content-wrap>
             </expect>
          </test>
