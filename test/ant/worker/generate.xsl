@@ -255,6 +255,15 @@
 					</xsl:when>
 					
 					<xsl:when test="
+						($test-type eq 's')
+						and
+						($pis = 'schematron-requires-basex')
+						and
+						(empty(environment-variable('BASEX_JAR')))">
+						<xsl:text>Requires BaseX for Schematron test</xsl:text>
+					</xsl:when>
+
+					<xsl:when test="
 							($pis = 'require-xspec-issue-1156-fixed')
 							and
 							(
