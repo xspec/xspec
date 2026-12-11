@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<x:description schematron="catch.sch" xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-	xmlns:x="http://www.jenitennison.com/xslt/xspec" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<x:description schematron="catch.sch" xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+	xmlns:svrl="http://purl.oclc.org/dsdl/svrl" xmlns:x="http://www.jenitennison.com/xslt/xspec"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
 	<!-- @catch attribute of this shared scenario is just to see how the current
 		implementation behaves. At the moment, setting @catch on a scenario has
@@ -33,10 +34,10 @@
 						test="($x:result?err?line-number treat as xs:integer) ge 1" />
 					<x:expect label="err:column-number and its type"
 						test="($x:result?err?column-number treat as xs:integer) ge 1" />
-					
-					<x:expect label="err:additional is defined (XQuery)"
-						select="[]"
-						test="$x:result?err => Q{http://www.w3.org/2005/xpath-functions/map}find('additional')"
+					<x:expect label="err:additional is defined when validation uses XQuery"
+						test="if ($x:result?err?module => ends-with('/catch-xqs.sch'))
+						then ((map:keys($x:result?err) = 'additional') and empty($x:result?err?additional))
+						else not(map:keys($x:result?err) = 'additional')"
 					/>
 				</x:scenario>
 				
