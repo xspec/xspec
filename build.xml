@@ -698,6 +698,7 @@
         <pathelement path="${java.class.path}" />
         <pathelement path="${xspec.additional.classpath}" if:set="xspec.additional.classpath" />
       </classpath>
+      <arg line="${basex.custom.options}" if:set="basex.custom.options" />
       <arg value="-OCATALOG=${xspec.catalog.files}" if:set="xspec.catalog.files" />
       <arg value="-ODTD=true" if:set="xspec.catalog.files" />
 

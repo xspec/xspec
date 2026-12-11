@@ -539,10 +539,10 @@ else
         # for Schematron via XQS
         if test -n "$BASEX_JAR"; then
             if test -n "$XML_CATALOG"; then
-                basex -OCATALOG="$XML_CATALOG" -ODTD=true -Q"$COMPILED" > "$RESULT" \
+                basex -OCATALOG="$XML_CATALOG" -ODTD=true "${basex_custom_options_array[@]}" -Q"$COMPILED" > "$RESULT" \
                     || die "Error running the test suite"
             else
-                basex -Q"$COMPILED" > "$RESULT" \
+                basex "${basex_custom_options_array[@]}" -Q"$COMPILED" > "$RESULT" \
                     || die "Error running the test suite"
             fi
         else
