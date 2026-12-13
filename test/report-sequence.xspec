@@ -116,11 +116,11 @@
 
             <x:scenario label="xs:double">
 
-               <x:scenario label="1.234e56">
+               <x:scenario label="1.2345e67">
                   <x:call>
-                     <x:param select="xs:double('1.234e56')" />
+                     <x:param select="xs:double('1.2345e67')" />
                   </x:call>
-                  <x:expect label="Numeric literal" select="'1.234e56'" />
+                  <x:expect label="Numeric literal" select="'1.2345e67'" />
                </x:scenario>
 
                <x:scenario label="1">
@@ -151,11 +151,11 @@
                   <x:expect label="Numeric literal" select="'-1.0e0'" />
                </x:scenario>
 
-               <x:scenario label="-1.234e56">
+               <x:scenario label="-1.2345e67">
                   <x:call>
-                     <x:param select="xs:double('-1.234e56')" />
+                     <x:param select="xs:double('-1.2345e67')" />
                   </x:call>
-                  <x:expect label="Numeric literal" select="'-1.234e56'" />
+                  <x:expect label="Numeric literal" select="'-1.2345e67'" />
                </x:scenario>
 
                <x:scenario label="NaN">
