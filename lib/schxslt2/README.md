@@ -183,7 +183,8 @@ reports an ```svrl:suppressed-rule``` element with the same content model as ```
 Expressions in the validation stylesheet can access the effective phase it was compiled for by using the global variable
 ```Q{http://dmaus.name/ns/2023/schxslt}phase```.
 
-Expressions inside a rule can access to current context node by using the variable `Q{http://dmaus.name/ns/2023/schxslt}rule-context`.
+Expressions inside a rule of a non-streamable stylesheet (i.e. `schxslt:streamable` set to `false`) can access to
+current context node by using the variable `Q{http://dmaus.name/ns/2023/schxslt}rule-context`.
 
 ### Logging dynamic errors
 
