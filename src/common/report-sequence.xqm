@@ -205,7 +205,7 @@ declare function rep:report-atomic-value(
         if (string($value) = ('NaN', 'INF', '-INF')) then
           rep:report-atomic-value-as-constructor($value)
         else
-          rep:serialize-adaptive($value)
+          x:double-string($value)
       )
 
     case xs:QName return x:QName-expression($value)

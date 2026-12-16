@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xspec-test xquery-requires-saxon?>
 <x:description query="x-urn:test:do-nothing" query-at="do-nothing.xqm" stylesheet="do-nothing.xsl"
+	xmlns:map="http://www.w3.org/2005/xpath-functions/map"
 	xmlns:x="http://www.jenitennison.com/xslt/xspec" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
 	<!-- @catch attribute of this shared scenario is just to see how the current
@@ -35,12 +35,13 @@
 					<x:expect label="err:column-number and its type"
 						test="($x:result?err?column-number treat as xs:integer) ge 1" />
 
-					<!-- err:additional is only for XQuery and Saxon sets it empty:
+					<!-- err:additional is only for XQuery. In that case, Saxon and BaseX set it empty:
 						https://saxonica.plan.io/issues/4133#note-1 -->
-					<x:expect label="err:additional is defined (XQuery)"
-						select="if ($x:result?err?module => ends-with('.xq')) then [()] else []"
-						test="$x:result?err => Q{http://www.w3.org/2005/xpath-functions/map}find('additional')"
-					 />
+					<x:expect label="err:additional is defined for XQuery"
+						test="if ($x:result?err?module => ends-with('.xq'))
+						then ((map:keys($x:result?err) = 'additional') and empty($x:result?err?additional))
+						else not(map:keys($x:result?err) = 'additional')"
+					/>
 				</x:scenario>
 
 				<x:scenario label="No error in SUT">
