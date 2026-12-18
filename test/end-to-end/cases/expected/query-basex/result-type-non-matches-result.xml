@@ -165,9 +165,9 @@
          </input-wrap>
          <result select="/*">
             <content-wrap xmlns="">
-               <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">{
+               <pseudo-map xmlns="http://www.jenitennison.com/xslt/xspec">{
   "err": "some error map"
-}</pseudo-function>
+}</pseudo-map>
             </content-wrap>
          </result>
          <test id="scenario3-scenario2-expect1" successful="false">

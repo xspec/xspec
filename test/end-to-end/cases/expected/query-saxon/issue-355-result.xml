@@ -29,7 +29,7 @@
          <x:call xmlns:x="http://www.jenitennison.com/xslt/xspec"
                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
                  function="Q{x-urn:test:mirror}param-mirror">
-            <x:param as="function(*)" select="function($x){$x+1}"/>
+            <x:param as="function(*)" select="function($x){exists($x)}"/>
          </x:call>
       </input-wrap>
       <result select="/*">

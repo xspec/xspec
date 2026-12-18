@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xspec-test xquery-results-differ?>
+<?xspec-test xquery-basex-require-v13+?>
 <!--
 	Verify that /x:description/@result-file-threshold is ignored on XQuery.
 -->
