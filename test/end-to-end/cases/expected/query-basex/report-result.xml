@@ -16,7 +16,7 @@
          </input-wrap>
          <result select="/*">
             <content-wrap xmlns="">
-               <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">[ "foo" ]</pseudo-function>
+               <pseudo-array xmlns="http://www.jenitennison.com/xslt/xspec">[ "foo" ]</pseudo-array>
             </content-wrap>
          </result>
          <test id="scenario1-scenario1-expect1" successful="false">
@@ -34,9 +34,9 @@
          </input-wrap>
          <result select="/*">
             <content-wrap xmlns="">
-               <pseudo-function xmlns="http://www.jenitennison.com/xslt/xspec">{
+               <pseudo-map xmlns="http://www.jenitennison.com/xslt/xspec">{
   "foo": 1
-}</pseudo-function>
+}</pseudo-map>
             </content-wrap>
          </result>
          <test id="scenario1-scenario2-expect1" successful="false">

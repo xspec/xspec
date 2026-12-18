@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xspec-test xquery-results-differ?>
+<?xspec-test xquery-basex-require-v13+?>
 <x:description query="x-urn:test:do-nothing" query-at="../../do-nothing.xqm"
 	schematron="../../do-nothing.sch" stylesheet="../../do-nothing.xsl"
 	xmlns:map="http://www.w3.org/2005/xpath-functions/map" xmlns:ns="some-uri"

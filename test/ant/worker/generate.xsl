@@ -244,6 +244,26 @@
 					</xsl:when>
 
 					<xsl:when test="
+						($test-type eq 'q')
+						and
+						($pis = 'xquery-basex-require-v13+')
+						and
+						(environment-variable('XQUERY_PROCESSOR') eq 'basex')
+						and
+						(number(environment-variable('BASEX_VERSION')) lt 13)">
+						<xsl:text>When XQuery processor is BaseX, requires version 13 or later</xsl:text>
+					</xsl:when>
+					
+					<xsl:when test="
+						($test-type eq 's')
+						and
+						($pis = 'schematron-requires-basex')
+						and
+						(empty(environment-variable('BASEX_JAR')))">
+						<xsl:text>Requires BaseX for Schematron test</xsl:text>
+					</xsl:when>
+
+					<xsl:when test="
 							($pis = 'require-xspec-issue-1156-fixed')
 							and
 							(
@@ -303,6 +323,25 @@
 								select="$saxon-custom-options" />
 						</xsl:if>
 
+						<!-- Expect zero or more instances of these PI types -->
+						<xsl:for-each select="
+								'basex-custom-options',
+								'basex-jvm'">
+							<xsl:variable as="xs:string" name="left-hand-side" select="." />
+							<xsl:variable as="xs:string" name="starts-with"
+								select="$left-hand-side || '='" />
+							<xsl:variable as="xs:string*" name="values">
+								<xsl:sequence select="
+									$pis[starts-with(., $starts-with)]
+									/substring-after(., $starts-with)" />
+							</xsl:variable>
+							<xsl:if test="exists($values)">
+								<xsl:attribute name="{$left-hand-side}"
+									select="$values" />
+							</xsl:if>
+						</xsl:for-each>
+
+						<!-- Expect zero or one instance of these PI types -->
 						<xsl:for-each select="
 								'additional-classpath',
 								'compiler-saxon-config',

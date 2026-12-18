@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description query="x-urn:test:do-nothing" query-at="do-nothing.xqm"
+	xmlns:x="http://www.jenitennison.com/xslt/xspec" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+	<!--
+		The test target (common-utils.xqm) is included implicitly by the XSpec compiler.
+		You don't need to specify it in /x:description/@query-at.
+	-->
+
+	<x:scenario label="Scenario for testing function double-string">
+		<x:call function="x:double-string" />
+
+		<x:scenario label="Without exponent,">
+			<x:scenario label="without decimal">
+				<x:call>
+					<x:param select="xs:double(16)" />
+				</x:call>
+				<x:expect label="Scaled value with 'e1'" select="'1.6e1'" />
+			</x:scenario>
+			<x:scenario label="with decimal">
+				<x:call>
+					<x:param select="xs:double(0.5)" />
+				</x:call>
+				<x:expect label="Scaled value with 'e-1'" select="'5.0e-1'" />
+			</x:scenario>
+		</x:scenario>
+
+		<x:scenario label="With exponent using uppercase E,">
+			<x:scenario label="without decimal">
+				<x:call>
+					<x:param select="xs:double(16E-10)" />
+				</x:call>
+				<x:expect label="Mantissa scaled, exponent adjusted, lowercase e" select="'1.6e-9'" />
+			</x:scenario>
+			<x:scenario label="with decimal">
+				<x:call>
+					<x:param select="xs:double(0.5E0)" />
+				</x:call>
+				<x:expect label="Mantissa scaled, exponent adjusted, lowercase e" select="'5.0e-1'" />
+			</x:scenario>
+		</x:scenario>
+
+		<x:scenario label="With exponent using lowercase e,">
+			<x:scenario label="without decimal">
+				<x:call>
+					<x:param select="xs:double(16e-10)" />
+				</x:call>
+				<x:expect label="Mantissa scaled, exponent adjusted, lowercase e" select="'1.6e-9'" />
+			</x:scenario>
+			<x:scenario label="with decimal">
+				<x:call>
+					<x:param select="xs:double(0.5e0)" />
+				</x:call>
+				<x:expect label="Mantissa scaled, exponent adjusted, lowercase e" select="'5.0e-1'" />
+			</x:scenario>
+		</x:scenario>
+	</x:scenario>
+
+</x:description>

@@ -1,6 +1,7 @@
 [![AppVeyor Build status](https://ci.appveyor.com/api/projects/status/github/xspec/xspec?branch=main&svg=true "AppVeyor Build Status")](https://ci.appveyor.com/project/xspec/xspec/branch/main)
 [![Azure Pipelines Build Status](https://dev.azure.com/xspec/xspec/_apis/build/status/xspec.xspec?branchName=main)](https://dev.azure.com/xspec/xspec/_build/latest?definitionId=1&branchName=main)
 [![Test](https://github.com/xspec/xspec/actions/workflows/test.yml/badge.svg?event=push)](https://github.com/xspec/xspec/actions/workflows/test.yml)
+[![Test on macOS](https://github.com/xspec/xspec/actions/workflows/test_macos.yml/badge.svg)](https://github.com/xspec/xspec/actions/workflows/test_macos.yml)
 [![Lint](https://github.com/xspec/xspec/actions/workflows/lint.yml/badge.svg?event=push)](https://github.com/xspec/xspec/actions/workflows/lint.yml)
 
 <img align="right" src="graphics/xspec-logo.svg" width="100px" alt="XSpec logo" />

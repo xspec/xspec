@@ -14,7 +14,7 @@
       * Command-line
           https://github.com/xspec/xspec/wiki/Running-with-Ant
 
-      * Oxygen XSLT transformation scenario
+      * Oxygen transformation scenario
           https://github.com/xspec/xspec/wiki/Running-with-Oxygen
   ]]></description>
 
@@ -35,6 +35,16 @@
     Optional command-line arguments passed to Saxon when running the tests.
     For example, -warnings:recover -strip:none -opt:10 -dtd:off -l:off -versionmsg:off -expand:on
     -outval:fatal -val:lax
+    No default value. This property is occasionally provided by the user. -->
+
+  <!-- "basex.custom.options" property: Documented in Wiki. DO NOT RENAME.
+    Optional command-line arguments passed to BaseX when running XQuery tests.
+    For example, -w -O XINCLUDE=true
+    No default value. This property is occasionally provided by the user. -->
+
+  <!-- "basex.jvm" property: Documented in Wiki. DO NOT RENAME.
+    Optional JVM arguments, set before launching BaseX for running XQuery tests.
+    For example, -Dorg.basex.DBPATH="..."
     No default value. This property is occasionally provided by the user. -->
 
   <!-- "catalog" property: Documented in Wiki. DO NOT RENAME.
@@ -646,11 +656,13 @@
     </retry>
 
     <java classname="org.basex.BaseX" fork="true" failonerror="true">
+      <jvmarg line="${basex.jvm}" if:set="basex.jvm" />
       <classpath>
         <pathelement path="${xspec.basex.classpath}" if:set="xspec.basex.classpath"/>
         <pathelement path="${java.class.path}" />
         <pathelement path="${xspec.additional.classpath}" if:set="xspec.additional.classpath" />
       </classpath>
+      <arg line="${basex.custom.options}" if:set="basex.custom.options" />
       <arg value="-OCATALOG=${xspec.catalog.files}" if:set="xspec.catalog.files" />
       <arg value="-ODTD=true" if:set="xspec.catalog.files" />
 
@@ -686,6 +698,7 @@
         <pathelement path="${java.class.path}" />
         <pathelement path="${xspec.additional.classpath}" if:set="xspec.additional.classpath" />
       </classpath>
+      <arg line="${basex.custom.options}" if:set="basex.custom.options" />
       <arg value="-OCATALOG=${xspec.catalog.files}" if:set="xspec.catalog.files" />
       <arg value="-ODTD=true" if:set="xspec.catalog.files" />
 

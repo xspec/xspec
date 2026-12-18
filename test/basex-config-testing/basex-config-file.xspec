@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description query="x-urn:test:do-nothing" query-at="../do-nothing.xqm"
+	xmlns:db="http://basex.org/modules/db" xmlns:x="http://www.jenitennison.com/xslt/xspec">
+
+	<x:scenario label="When .basex in the previously set org.basex.path location defines DBPATH">
+		<x:scenario label="The BaseX db:list function">
+			<x:call function="db:list"/>
+			<x:expect label="returns the database name" select="'one-file'"/>
+		</x:scenario>
+	</x:scenario>
+
+</x:description>

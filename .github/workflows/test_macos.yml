@@ -1,0 +1,62 @@
+name: Test on macOS
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/test_macos.yml
+      - src/common/VERSION
+  schedule:
+    - cron: '45 23 * * SUN'
+      timezone: 'America/New_York'
+  workflow_dispatch:
+    inputs:
+      refToBuild:
+        description: 'Branch, tag, or commit SHA1 to build'
+        required: true
+        type: string
+
+jobs:
+  test_macos:
+    runs-on: ${{ matrix.os }}
+
+    env:
+      XSPEC_TEST_ENV: ${{ matrix.env }}
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        os: [macos-latest]
+        java: [17, 21]
+        env: [saxon-13, saxon-12, basex]
+        exclude:
+          - java: 17
+            env: basex
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.refToBuild }}
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: ${{ 'temurin' }}
+
+      - name: Run tests for *nix
+        run: >
+          source test/ci/npm-ci.sh
+          && source test/ci/install-deps.sh
+          && test/ci/print-env.sh
+          && test/ci/run-core-tests.sh
+          && test/ci/maven-package.sh -q
+          && test/ci/compile-java.sh -silent
+          && test/ci/last-git-status.sh
+          && test/ci/test-maven-jar.sh -silent
+
+      - uses: actions/upload-artifact@v7
+        if: env.MAVEN_PACKAGE_VERSION != ''
+        with:
+          name: maven-package_${{ env.MAVEN_PACKAGE_VERSION }}_${{ matrix.os }}_java-${{ matrix.java }}_${{ matrix.env }}
+          path: target/xspec-${{ env.MAVEN_PACKAGE_VERSION }}*.*
+          if-no-files-found: error

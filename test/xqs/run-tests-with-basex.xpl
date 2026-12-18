@@ -71,40 +71,8 @@
                </x:run-xquery>
             </p:otherwise>
          </p:choose>
-
          <p:xslt name="check-html-report">
-            <p:with-input port="stylesheet">
-               <p:inline>
-                  <xsl:stylesheet version="3.0" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-                     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-                     xmlns:h="http://www.w3.org/1999/xhtml" exclude-result-prefixes="#all">
-                     <xsl:param name="test-type" as="xs:string" required="yes"/>
-                     <xsl:mode on-no-match="shallow-skip"/>
-                     <xsl:template match="/" as="element(message)*">
-                        <!-- $failure-text should be 'failed:&#160;' followed by the number of failures -->
-                        <xsl:variable name="failure-text" as="xs:string"
-                           select="exactly-one(descendant::h:th[contains-token(@class, 'emphasis')])/string()"/>
-                        <xsl:variable name="xspec-file" as="xs:string"
-                           select="exactly-one(//h:body/h:p/text()[.='XSpec: ']/following-sibling::h:a)/string()"/>
-                        <xsl:if test="replace($failure-text, '^failed:&#160;','') ne '0'">
-                           <message>
-                              <xsl:value-of select="concat($xspec-file, ' ', $failure-text)"/>
-                           </message>
-                        </xsl:if>
-                        <!-- Checking header for each report is redundant. Should the next xsl:if be removed? -->
-                        <xsl:if test="($test-type eq 'schematron') and
-                           empty(//h:body/h:p/text()[.='Schematron: '])">
-                           <message>
-                              <xsl:value-of
-                                 select="concat($xspec-file, ' report header does not indicate schema')"
-                              />
-                           </message>
-                        </xsl:if>
-                     </xsl:template>
-                  </xsl:stylesheet>
-               </p:inline>
-            </p:with-input>
-            <p:with-option name="parameters" select="map{'test-type': $test-type}"/>
+            <p:with-input port="stylesheet" href="../check-html-report.xsl"/>
          </p:xslt>
       </p:for-each>
    </p:for-each>

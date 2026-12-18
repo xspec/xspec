@@ -80,6 +80,10 @@ rem
 rem BaseX
 rem
 
+rem BaseX 13 requires Java 21. Skip all BaseX operations with Java 17.
+java -version 2>&1 | "%SYSTEMROOT%\system32\find" " 17." > NUL
+if not errorlevel 1 set BASEX_VERSION=
+
 if defined BASEX_VERSION (
     rem Depends on the archive file structure
     set "BASEX_JAR=%XSPEC_TEST_DEPS%\basex-%BASEX_VERSION%\basex\BaseX.jar"
