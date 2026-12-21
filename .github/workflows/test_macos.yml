@@ -6,7 +6,7 @@ on:
       - .github/workflows/test_macos.yml
       - src/common/VERSION
   schedule:
-    - cron: '45 23 * * SUN'
+    - cron: '45 20 * * FRI'
       timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
