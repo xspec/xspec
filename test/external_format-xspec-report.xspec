@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description run-as="external" stylesheet="../src/reporter/format-xspec-report.xsl"
+  xmlns:x="http://www.jenitennison.com/xslt/xspec">
+  <!-- The purpose of run-as="external" in this test suite is to make x:context the
+    XSLT global context item, which is needed for the computation of $timestamp-type. -->
+  <x:scenario label="Saxon timestamp">
+    <x:context mode="x:elapsed-time-text" href="measure-time/measure-time-saxon-result.xml"/>
+    <x:scenario label="on x:scenario for scenario1">
+      <x:context select="//x:scenario[@id = 'scenario1']"/>
+      <x:expect label="1 s, expressed in ms" as="text()">1000</x:expect>
+    </x:scenario>
+    <x:scenario label="on /x:result">
+      <x:context select="/x:report"/>
+      <x:expect label="1.000123456 s, expressed in ms with no rounding"
+        as="text()">1000.123456</x:expect>
+    </x:scenario>
+  </x:scenario>
+  <x:scenario label="BaseX timestamp">
+    <x:context mode="x:elapsed-time-text" href="measure-time/measure-time-basex-result.xml"/>
+    <x:scenario label="on x:scenario for scenario1">
+      <x:context select="//x:scenario[@id = 'scenario1']"/>
+      <x:expect label="1 s, expressed in ms" as="text()">1000</x:expect>
+    </x:scenario>
+    <x:scenario label="on /x:result">
+      <x:context select="/x:report"/>
+      <x:expect label="1.000123456 s, expressed in ms with no rounding"
+        as="text()">1000.123456</x:expect>
+    </x:scenario>
+  </x:scenario>
+</x:description>

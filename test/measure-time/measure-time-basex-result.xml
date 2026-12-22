@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file is a modification of test/end-to-end/cases/expected/query-basex/measure-time-result.xml,
+   with a subset of scenarios and with timestamps not all identical. -->
+<report xmlns="http://www.jenitennison.com/xslt/xspec"
+        xspec="../../measure-time.xspec"
+        query="x-urn:test:do-nothing"
+        query-at="../../../../do-nothing.xqm"
+        date="2000-01-01T00:00:00Z">
+   <timestamp at="946684800000" event="start"/>
+   <scenario id="scenario1" xspec="../../measure-time.xspec">
+      <label>x:scenario[x:scenario][empty(x:call)][empty(x:expect)]</label>
+      <timestamp at="946684800000" event="start"/>
+      <scenario id="scenario1-scenario1" xspec="../../measure-time.xspec">
+         <label>x:scenario[parent::x:scenario][x:call][x:expect][empty(@pending)]</label>
+         <timestamp at="946684800000" event="start"/>
+         <input-wrap xmlns="">
+            <x:call xmlns:x="http://www.jenitennison.com/xslt/xspec" function="false"/>
+         </input-wrap>
+         <result select="Q{http://www.w3.org/2001/XMLSchema}boolean('false')"/>
+         <test id="scenario1-scenario1-expect1" successful="true">
+            <label>x:expect[preceding-sibling::x:call]</label>
+            <expect-test-wrap xmlns="">
+               <x:expect xmlns:x="http://www.jenitennison.com/xslt/xspec" test="true()"/>
+            </expect-test-wrap>
+            <expect select="()"/>
+         </test>
+         <timestamp at="946684800000" event="end"/>
+      </scenario>      
+      <timestamp at="947684800000" event="end"/><!-- modified -->
+   </scenario>
+   <timestamp at="947684923456" event="end"/><!-- modified -->
+</report>
