@@ -42,6 +42,7 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: ${{ 'temurin' }}
+          verify-signature: true
 
       - name: Run tests for *nix
         run: >
