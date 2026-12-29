@@ -34,11 +34,11 @@ jobs:
             env: basex
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.refToBuild }}
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: ${{ 'temurin' }}
@@ -55,7 +55,7 @@ jobs:
           && test/ci/last-git-status.sh
           && test/ci/test-maven-jar.sh -silent
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: env.MAVEN_PACKAGE_VERSION != ''
         with:
           name: maven-package_${{ env.MAVEN_PACKAGE_VERSION }}_${{ matrix.os }}_java-${{ matrix.java }}_${{ matrix.env }}
